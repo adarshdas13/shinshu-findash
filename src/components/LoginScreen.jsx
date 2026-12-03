@@ -40,7 +40,7 @@ export default function LoginScreen({ onLogin }) {
               <input
                 type="email"
                 name="email"
-                placeholder="Enter your email"
+                defaultValue="demo@findash.com"
                 required
                 className="block w-full py-2 pl-10 pr-3 text-sm border border-zinc-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
