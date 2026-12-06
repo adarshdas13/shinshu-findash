@@ -2,7 +2,6 @@ import { useState } from "react";
 import MainContent from "./MainContent";
 import RightPanel from "./RightPanel";
 import Sidebar from "./Sidebar";
-import Accounts from "./Accounts";
 
 export default function DashboardLayout({ onLogout }) {
   const [activeTab, setActiveTab] = useState("Dashboard");
@@ -23,7 +22,6 @@ export default function DashboardLayout({ onLogout }) {
       <main className="flex-1 min-w-0 p-4 md:p-6 lg:p-8">
         <div className="mx-auto w-full max-w-6xl">
           {activeTab === "Dashboard" && <MainContent />}
-          {activeTab === "Accounts" && <Accounts />}
         </div>
       </main>
 
