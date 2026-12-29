@@ -69,7 +69,7 @@ export default function LoginScreen({ onLogin }) {
                 id="password"
                 type="password"
                 name="password"
-                placeholder="Enter your password"
+                placeholder="Enter your password (any password)"
                 required
                 className="block w-full py-2 pl-10 pr-3 text-sm border border-zinc-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
