@@ -1,16 +1,72 @@
-# React + Vite
+# Shinshu FinDash
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern multi-page personal finance and advisor dashboard built with React, Vite, Tailwind CSS v4, and Lucide icons.
 
-Currently, two official plugins are available:
+## Pages & Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Login Screen** (`src/components/LoginScreen.jsx`) — Demo authentication entry screen (`demo@findash.com`) leading into the dashboard workspace.
+- **Dashboard** (`src/components/MainContent.jsx`) — Monthly spending summary cards, recent spending feed, budget utilization trackers, and scheduled payments table.
+- **Accounts** (`src/components/pages/AccountsPage.jsx`) — Net liquid worth overview, filterable bank/savings/credit accounts, savings goal progress bars, and an interactive **Link New Account** modal.
+- **Transactions** (`src/components/pages/TransactionsPage.jsx`) — Income, expense, and net cash flow metrics, search and category/type filters, **Record Transaction** modal, and CSV export.
+- **Investments** (`src/components/pages/InvestmentsPage.jsx`) — Portfolio value, timeframe return selector (`1W`, `1M`, `3M`, `1Y`, `ALL`), asset allocation breakdown, and filterable holdings table.
+- **Notifications** (`src/components/pages/NotificationsPage.jsx`) — Category-filtered alert center with click-to-read and **Mark All Read** actions synced with the sidebar badge count.
+- **Settings** (`src/components/pages/SettingsPage.jsx`) — Profile & currency preferences, Shinshu Standard/Premium plan card, two-factor authentication toggle, and notification preference switches.
+- **Help & Support** (`src/components/pages/SupportPage.jsx`) — Searchable FAQ accordion and interactive support request form.
+- **Responsive Layout & Agenda** (`src/components/DashboardLayout.jsx`, `src/components/RightPanel.jsx`) — Persistent desktop sidebar, mobile slide-out navigation drawer, and right-hand advisor profile & agenda panel.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** `19.3.1`
+- **Vite** `8.4.0`
+- **Tailwind CSS** `4.3.5` (`@tailwindcss/vite`)
+- **Lucide React** `1.84.0`
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+src/
+├── assets/
+│   └── data.jsx              # Navigation tabs and mock financial datasets
+├── components/
+│   ├── pages/
+│   │   ├── AccountsPage.jsx
+│   │   ├── InvestmentsPage.jsx
+│   │   ├── NotificationsPage.jsx
+│   │   ├── SettingsPage.jsx
+│   │   ├── SupportPage.jsx
+│   │   └── TransactionsPage.jsx
+│   ├── ui/
+│   │   ├── AccountCard.jsx
+│   │   ├── CalendarDay.jsx
+│   │   ├── EventCard.jsx
+│   │   ├── ExpenseSummaryCard.jsx
+│   │   ├── ListItemCard.jsx
+│   │   ├── NavItems.jsx
+│   │   ├── PageHeader.jsx
+│   │   ├── Payments.jsx
+│   │   └── ProfileAvatar.jsx
+│   ├── DashboardLayout.jsx
+│   ├── LoginScreen.jsx
+│   ├── MainContent.jsx
+│   ├── RightPanel.jsx
+│   └── Sidebar.jsx
+├── App.jsx
+├── index.css
+└── main.jsx
+```
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Run ESLint
+npm run lint
+```

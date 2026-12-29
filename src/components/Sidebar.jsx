@@ -2,7 +2,12 @@ import { DollarSign } from "lucide-react";
 import NavItems from "./ui/NavItems";
 import { tabs } from "../assets/data";
 
-export default function Sidebar({ activeTab, setActiveTab, onLogout }) {
+export default function Sidebar({
+  activeTab,
+  setActiveTab,
+  onLogout,
+  unreadCount,
+}) {
   const handleClick = (tabName) => {
     setActiveTab(tabName);
   };
@@ -27,6 +32,9 @@ export default function Sidebar({ activeTab, setActiveTab, onLogout }) {
             activeTab={activeTab}
             onTabClick={handleClick}
             {...tab}
+            notifications={
+              tab.tabName === "Notifications" ? unreadCount : tab.notifications
+            }
           />
         ))}
       </nav>
@@ -51,7 +59,10 @@ export default function Sidebar({ activeTab, setActiveTab, onLogout }) {
 
           <p className="text-xs text-zinc-600 mb-3">$9.99/Month</p>
 
-          <button className="w-full bg-zinc-900 text-white text-sm py-2 rounded-lg hover:bg-zinc-700 transition-colors duration-100 cursor-pointer">
+          <button
+            onClick={() => handleClick("Settings")}
+            className="w-full bg-zinc-900 text-white text-sm py-2 rounded-lg hover:bg-zinc-700 transition-colors duration-100 cursor-pointer"
+          >
             Explore Plans
           </button>
         </div>

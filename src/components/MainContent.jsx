@@ -14,32 +14,43 @@ import ListItemCard from "./ui/ListItemCard";
 import AccountCard from "./ui/AccountCard";
 import Payments from "./ui/Payments";
 
-export default function MainComponent() {
+export default function MainComponent({ onNavigate, unreadCount = 0 }) {
   return (
-    <div className="flex-1 space-y-8">
+    <div className="flex-1 space-y-6 sm:space-y-8">
       {/* greeting */}
-      <div className="p-6 flex items-center justify-between">
+      <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl tracking-tighter font-bold text-zinc-900 mb-1">
+          <h2 className="text-xl sm:text-2xl tracking-tighter font-bold text-zinc-900 mb-1">
             Welcome back Micheal
           </h2>
-          <p className="text-sm text-zinc-600">
+          <p className="text-xs sm:text-sm text-zinc-600">
             Track your spending, manage your budget & control your cash flow.
           </p>
         </div>
 
-        <div className="flex items-center space-x-4">
-          <button className="p-2 rounded-full cursor-pointer bg-zinc-100 hover:bg-zinc-200 transition-colors">
+        <div className="flex items-center space-x-3 self-start sm:self-auto">
+          <button
+            onClick={() => onNavigate?.("Transactions")}
+            aria-label="Search transactions"
+            className="p-2 rounded-full cursor-pointer bg-zinc-100 hover:bg-zinc-200 transition-colors"
+          >
             <Search size={18} className="text-zinc-600" />
           </button>
-          <button className="p-2 cursor-pointer rounded-full bg-zinc-100 hover:bg-zinc-200 transition-colors">
+          <button
+            onClick={() => onNavigate?.("Notifications")}
+            aria-label="View notifications"
+            className="relative p-2 cursor-pointer rounded-full bg-zinc-100 hover:bg-zinc-200 transition-colors"
+          >
             <Bell size={18} className="text-zinc-600" />
+            {unreadCount > 0 && (
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-orange-500" />
+            )}
           </button>
         </div>
       </div>
 
       {/* expense summary cards */}
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
         <ExpenseSummaryCard
           label="Spent This Month"
           amount="$1,850"
@@ -64,8 +75,8 @@ export default function MainComponent() {
       </div>
 
       {/* recent transactions & budget */}
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="p-4 sm:p-6">
           <h3 className="text-lg tracking-tight font-bold mb-4 text-zinc-900">
             Recent Spending
           </h3>
@@ -103,13 +114,16 @@ export default function MainComponent() {
         </div>
 
         {/* budgets */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg tracking-tight font-bold text-zinc-900">
               My Budgets
             </h3>
 
-            <button className="text-sm font-normal cursor-pointer text-blue-600 hover:underline">
+            <button
+              onClick={() => onNavigate?.("Accounts")}
+              className="text-sm font-normal cursor-pointer text-blue-600 hover:underline"
+            >
               Manage All
             </button>
           </div>

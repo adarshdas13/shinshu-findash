@@ -28,7 +28,6 @@ const tabs = [
     tabName: "Investments",
     key: "Investments",
   },
-
   {
     icon: Bell,
     label: "Notifications",
@@ -37,7 +36,6 @@ const tabs = [
     key: "Notifications",
   },
   { icon: Settings, label: "Settings", tabName: "Settings", key: "Settings" },
-
   {
     icon: HelpCircle,
     label: "Help & Support",
@@ -46,4 +44,301 @@ const tabs = [
   },
 ];
 
-export { tabs };
+const initialAccounts = [
+  {
+    id: "acc-1",
+    name: "Shinshu Checking",
+    institution: "Main Operating •••• 4821",
+    type: "Checking",
+    balance: 14820.5,
+    change: "+4.2%",
+    status: "Active",
+    colorClass: "bg-blue-200",
+    iconColor: "text-blue-700",
+  },
+  {
+    id: "acc-2",
+    name: "High-Yield Savings",
+    institution: "Reserve Vault •••• 9034",
+    type: "Savings",
+    balance: 42350.0,
+    change: "+4.85% APY",
+    status: "Active",
+    colorClass: "bg-emerald-200",
+    iconColor: "text-emerald-700",
+  },
+  {
+    id: "acc-3",
+    name: "Sapphire Business Card",
+    institution: "Credit Line •••• 1159",
+    type: "Credit",
+    balance: -1850.25,
+    limit: 12000,
+    change: "15% Utilized",
+    status: "Due Soon",
+    colorClass: "bg-pink-200",
+    iconColor: "text-red-600",
+  },
+];
+
+const initialSavingsGoals = [
+  {
+    id: "goal-1",
+    name: "Emergency Fund",
+    current: 18500,
+    target: 25000,
+    deadline: "Aug 2027",
+    badgeColor: "bg-emerald-100 text-emerald-700",
+  },
+  {
+    id: "goal-2",
+    name: "Tokyo Travel Fund",
+    current: 4200,
+    target: 6000,
+    deadline: "Nov 2027",
+    badgeColor: "bg-blue-100 text-blue-700",
+  },
+  {
+    id: "goal-3",
+    name: "Home Renovation",
+    current: 9100,
+    target: 15000,
+    deadline: "Mar 2028",
+    badgeColor: "bg-amber-100 text-amber-700",
+  },
+];
+
+const initialTransactions = [
+  {
+    id: "tx-1",
+    title: "Supermarket Run",
+    category: "Groceries",
+    account: "Shinshu Checking",
+    date: "Dec 29, 2026",
+    amount: -85.0,
+    status: "Completed",
+    src: "/user-6.png",
+  },
+  {
+    id: "tx-2",
+    title: "Online Subscription",
+    category: "Software",
+    account: "Sapphire Business Card",
+    date: "Dec 28, 2026",
+    amount: -19.0,
+    status: "Completed",
+    src: "/user-3.png",
+  },
+  {
+    id: "tx-3",
+    title: "ATM Withdrawal",
+    category: "Cash",
+    account: "Shinshu Checking",
+    date: "Dec 27, 2026",
+    amount: -100.0,
+    status: "Completed",
+    src: "/user-4.png",
+  },
+  {
+    id: "tx-4",
+    title: "Paycheck Deposit",
+    category: "Income",
+    account: "Shinshu Checking",
+    date: "Dec 25, 2026",
+    amount: 3500.0,
+    status: "Completed",
+    src: "/user-5.png",
+  },
+  {
+    id: "tx-5",
+    title: "Blue Bottle Coffee",
+    category: "Restaurants",
+    account: "Sapphire Business Card",
+    date: "Dec 24, 2026",
+    amount: -24.5,
+    status: "Completed",
+    src: "/user-1.png",
+  },
+  {
+    id: "tx-6",
+    title: "Electric & Water Utility",
+    category: "Utilities",
+    account: "Shinshu Checking",
+    date: "Dec 22, 2026",
+    amount: -200.0,
+    status: "Completed",
+    src: "/user-4.png",
+  },
+  {
+    id: "tx-7",
+    title: "Advisory Retainer - N. Noa",
+    category: "Income",
+    account: "High-Yield Savings",
+    date: "Dec 20, 2026",
+    amount: 1850.0,
+    status: "Completed",
+    src: "/user-2.png",
+  },
+  {
+    id: "tx-8",
+    title: "Cinema & Streaming",
+    category: "Entertainment",
+    account: "Sapphire Business Card",
+    date: "Dec 18, 2026",
+    amount: -50.0,
+    status: "Pending",
+    src: "/user-3.png",
+  },
+];
+
+const portfolioHoldings = [
+  {
+    symbol: "VOO",
+    name: "Vanguard S&P 500 ETF",
+    type: "ETF",
+    shares: 48,
+    price: 524.3,
+    changePct: 1.42,
+    allocation: 46,
+    bgColor: "bg-blue-100",
+    textColor: "text-blue-700",
+  },
+  {
+    symbol: "AAPL",
+    name: "Apple Inc.",
+    type: "Stock",
+    shares: 35,
+    price: 238.15,
+    changePct: 0.85,
+    allocation: 15,
+    bgColor: "bg-zinc-200",
+    textColor: "text-zinc-800",
+  },
+  {
+    symbol: "MSFT",
+    name: "Microsoft Corp.",
+    type: "Stock",
+    shares: 22,
+    price: 446.8,
+    changePct: 1.18,
+    allocation: 18,
+    bgColor: "bg-emerald-100",
+    textColor: "text-emerald-700",
+  },
+  {
+    symbol: "BND",
+    name: "Total Bond Market ETF",
+    type: "Bonds",
+    shares: 110,
+    price: 73.4,
+    changePct: -0.24,
+    allocation: 14,
+    bgColor: "bg-amber-100",
+    textColor: "text-amber-700",
+  },
+  {
+    symbol: "BTC",
+    name: "Bitcoin Spot Trust",
+    type: "Crypto",
+    shares: 0.045,
+    price: 94200.0,
+    changePct: 3.15,
+    allocation: 7,
+    bgColor: "bg-orange-100",
+    textColor: "text-orange-700",
+  },
+];
+
+const initialNotifications = [
+  {
+    id: "notif-1",
+    title: "Home Credit Payment Due Tomorrow",
+    message: "Scheduled payment of $1,200.00 is due tomorrow at 10:00.",
+    category: "Payments",
+    time: "25 mins ago",
+    unread: true,
+    tone: "red",
+  },
+  {
+    id: "notif-2",
+    title: "Utilities Budget Reached 100%",
+    message: "You have spent $200 of your $200 monthly Utilities budget.",
+    category: "Alerts",
+    time: "2 hours ago",
+    unread: true,
+    tone: "orange",
+  },
+  {
+    id: "notif-3",
+    title: "Paycheck Deposit Received",
+    message: "+$3,500.00 was deposited into Shinshu Checking.",
+    category: "Payments",
+    time: "Yesterday",
+    unread: true,
+    tone: "green",
+  },
+  {
+    id: "notif-4",
+    title: "Quarterly Review Reminder",
+    message: "Upcoming meeting with N. Noa today at 12:30 - 13:30.",
+    category: "Alerts",
+    time: "Yesterday",
+    unread: true,
+    tone: "blue",
+  },
+  {
+    id: "notif-5",
+    title: "Portfolio Dividend Credited",
+    message: "VOO quarterly dividend of $142.80 reinvested automatically.",
+    category: "Investments",
+    time: "Dec 26",
+    unread: true,
+    tone: "green",
+  },
+  {
+    id: "notif-6",
+    title: "Security Check Passed",
+    message: "New login verified from macOS Chrome in Tokyo.",
+    category: "Security",
+    time: "Dec 22",
+    unread: false,
+    tone: "zinc",
+  },
+];
+
+const supportFaqs = [
+  {
+    id: "faq-1",
+    question: "How do I link a new external bank account?",
+    answer:
+      "Go to the Accounts page and click 'Add Account'. Select your institution, verify your credentials securely, and your balances will sync automatically.",
+  },
+  {
+    id: "faq-2",
+    question: "How are monthly budget percentages calculated?",
+    answer:
+      "Each budget category tracks completed and pending expenses within the current calendar month against the monthly limit you set.",
+  },
+  {
+    id: "faq-3",
+    question: "Can I export my transaction history to CSV?",
+    answer:
+      "Yes. On the Transactions page, use the 'Export CSV' button in the top right to download your currently filtered transactions.",
+  },
+  {
+    id: "faq-4",
+    question: "What is included in Shinshu Premium ($9.99/month)?",
+    answer:
+      "Shinshu Premium unlocks unlimited bank connections, automated tax-loss harvesting insights, custom advisor reports, and priority 24/7 support.",
+  },
+];
+
+export {
+  tabs,
+  initialAccounts,
+  initialSavingsGoals,
+  initialTransactions,
+  portfolioHoldings,
+  initialNotifications,
+  supportFaqs,
+};

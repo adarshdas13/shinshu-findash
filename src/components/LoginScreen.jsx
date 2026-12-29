@@ -8,17 +8,21 @@ export default function LoginScreen({ onLogin }) {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-zinc-100">
-      <div className="w-full max-w-md p-8 bg-white rounded-xl shadow-2xl">
+    <div className="flex items-center justify-center min-h-screen bg-zinc-100 p-4 sm:p-6">
+      <div className="w-full max-w-md p-6 sm:p-8 bg-white rounded-xl shadow-2xl">
         {/* Logo and Heading */}
-        <div className="flex flex-col items-center mb-8">
+        <div className="flex flex-col items-center mb-6 sm:mb-8 text-center">
           <div className="p-3 mb-3 bg-zinc-900 rounded-xl">
             <DollarSign className="text-white" size={28} />
           </div>
 
-          <h1 className="text-3xl font-bold text-zinc-900">Shinshu FinDash</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900">
+            Shinshu FinDash
+          </h1>
 
-          <p className="mt-1 text-zinc-600">Sign in to manage your budgets.</p>
+          <p className="mt-1 text-sm sm:text-base text-zinc-600">
+            Sign in to manage your budgets.
+          </p>
         </div>
 
         {/* Login Form */}
