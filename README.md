@@ -2,7 +2,7 @@
 
 A modern multi-page personal finance and advisor dashboard built with React, Vite, Tailwind CSS v4, and Lucide icons.
 
-# Preview
+## Preview
 
 <img width="1469" height="871" alt="Screenshot 2026-12-30 at 11 33 59 AM" src="https://github.com/user-attachments/assets/6d2305b5-2046-44c3-8a29-9e232818b722" />
 
